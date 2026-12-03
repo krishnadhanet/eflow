@@ -168,8 +168,13 @@ $(document).on('click',".removeDiscount",function (event) {
             url: base_url + "fees/removeDiscount",
             type: "POST",
             data: {'student':student,'program':program, 'remark': remark},
+            dataType: 'json',
             success: function(response) {
-              window.location.reload();
+              if (response === true) window.location.reload();
+              else swal('Scholarship could not be removed', 'Paid installments must remain linked to their original receipts.', 'error');
+            },
+            error: function() {
+              swal('Scholarship could not be removed', 'Please try again or contact the accounts office.', 'error');
             }
           });
         
@@ -240,6 +245,21 @@ $(document).on('change', '.getInstallment', function () {
   let student = $('input[name="student"]').val();
   let program = $('input[name="program"]').val();
   let fees_discount = $('.fees_discount_Type').val();
+  let discount_entry_id = $('#discount_entry_id').val();
+  const removeDiscount = type == 3;
+  $('.addDiscountChoice').toggleClass('hide', type != 1);
+  $('.removeDiscountChoice').toggleClass('hide', !removeDiscount);
+  $('#fees_discount').prop('disabled', type != 1).prop('required', type == 1);
+  $('#discount_entry_id').prop('disabled', !removeDiscount).prop('required', removeDiscount);
+  if (removeDiscount) {
+    $('#discount_entry_id option[data-head]').each(function () {
+      $(this).prop('disabled', $(this).attr('data-head') !== head);
+    });
+    if ($('#discount_entry_id option:selected').prop('disabled')) {
+      $('#discount_entry_id').val('').trigger('change.select2');
+      discount_entry_id = '';
+    }
+  }
   $(".fineRemove").removeClass('hide'); 
   $("#head").attr('required','required');
   $(".onlyActiveFineType").addClass('hide');  
@@ -257,8 +277,7 @@ $(document).on('change', '.getInstallment', function () {
       $("#payment_remark").attr('required',false); 
   } 
   else if(type==3){
-    $(".dicountDiv").removeClass('hide'); 
-    $("#fees_discount").attr('required','required'); 
+    $(".dicountDiv").addClass('hide');
     $("#payment_remark").attr('required','required');
   }
   else if(type==4){
@@ -277,7 +296,8 @@ $(document).on('change', '.getInstallment', function () {
               type: type,
               student: student,
               program: program,
-              fees_discount:fees_discount
+              fees_discount:fees_discount,
+              discount_entry_id:discount_entry_id
           },
           dataType: 'json',
           success: function (res) {
@@ -314,8 +334,11 @@ $(document).on('submit', '#submitDiscountForm', function (e) {
           data: $(this).serialize(),
           dataType: 'json',
           success: function (res) {
-              window.location.reload();
-              return true;
+              if (res === true || (res && res.success)) window.location.reload();
+              else swal('Installments unchanged', (res && res.message) || 'The requested change could not be saved.', 'error');
+          },
+          error: function () {
+              swal('Installments unchanged', 'Please try again or contact the accounts office.', 'error');
           }
       });
   }
