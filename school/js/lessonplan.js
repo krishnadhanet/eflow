@@ -160,7 +160,13 @@ $(function () {
   }
 
   $('#addLessonPlan').on('click', () => showEditor(null, null));
-  $('#addTopic').on('click', () => addTopic(null));
+  $('#addTopic').on('click', () => {
+    addTopic(null);
+    requestAnimationFrame(() => {
+      const body = document.querySelector('#lessonModal .modal-body');
+      if (body) body.scrollTop = body.scrollHeight;
+    });
+  });
   $('#topicsAccordion').on('click', '.remove-topic', function () {
     if ($('#topicsAccordion .lesson-topic-card').length === 1) { formError('#lessonFormError', 'Keep at least one topic.'); return; }
     $(this).closest('.lesson-topic-card').remove();

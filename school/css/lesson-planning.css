@@ -30,10 +30,11 @@
 .lesson-empty strong{display:block;color:var(--lp-ink)}
 .lesson-modal .modal-dialog{max-width:min(980px,calc(100vw - 24px))}
 .lesson-modal .modal-content{background:#fff;border:1px solid #dce5e7;border-radius:7px;max-height:calc(100vh - 32px)}
+.lesson-modal .modal-content>form{display:flex;flex-direction:column;min-height:0;max-height:inherit}
 .lesson-modal .modal-header{background:#fff;border-bottom:1px solid #dce5e7;align-items:flex-start}
 .lesson-modal .modal-header h5{font-size:17px;font-weight:700;margin:0}
 .lesson-modal .modal-header small{display:block;color:#71838a;font-size:12px;margin-top:3px}
-.lesson-modal .modal-body{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto}
+.lesson-modal .modal-body{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .lesson-modal .modal-footer{border-top:1px solid #dce5e7}
 .lesson-modal .form-label{font-size:12px;font-weight:700;color:#445d66}
 .lesson-editor-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 10px}
